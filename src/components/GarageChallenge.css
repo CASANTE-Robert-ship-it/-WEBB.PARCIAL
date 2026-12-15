@@ -1,0 +1,79 @@
+.gc-section {
+  padding: 110px 24px;
+  background: #0b0b0b;
+  color: #f4f1ec;
+  border-top: 1px solid rgba(213, 177, 111, .16);
+  border-bottom: 1px solid rgba(213, 177, 111, .16);
+}
+.gc-wrap { width: min(1180px, 100%); margin: 0 auto; }
+.gc-heading { display:flex; align-items:end; justify-content:space-between; gap:30px; margin-bottom:38px; }
+.gc-kicker { color:#c9a66b; font-size:10px; font-weight:800; letter-spacing:2.4px; margin:0 0 14px; }
+.gc-heading h2 { font-size:clamp(38px,6vw,68px); line-height:.95; letter-spacing:-2px; margin:0; font-weight:900; }
+.gc-heading h2 span, .gc-question h3 em { color:#d94b3f; font-style:normal; }
+.gc-heading-copy { max-width:330px; color:#a9a39a; line-height:1.7; font-size:14px; margin:0 0 4px; }
+.gc-panel { border:1px solid rgba(201,166,107,.3); background:linear-gradient(135deg,#171717,#0e1011 65%,#17110f); box-shadow:0 25px 80px #0008; }
+.gc-panel-top,.gc-panel-bottom { display:flex; justify-content:space-between; align-items:center; padding:22px 26px; }
+.gc-panel-top { border-bottom:1px solid #ffffff18; }
+.gc-brand { display:flex; align-items:center; gap:13px; font-size:12px; font-weight:900; letter-spacing:1.5px; }
+.gc-brand small,.gc-record small { display:block; color:#8e8981; font-size:8px; letter-spacing:1.6px; margin-top:5px; }
+.gc-mark { display:grid; place-items:center; width:43px; height:43px; border:1px solid #c9a66b; color:#c9a66b; font-weight:900; transform:skew(-8deg); }
+.gc-record { text-align:right; }
+.gc-record strong { display:block; color:#d6b578; font-size:15px; margin-top:5px; }
+.gc-status { display:flex; align-items:center; gap:18px; padding:18px 26px; color:#aaa39a; font-size:10px; letter-spacing:1.4px; }
+.gc-status b { color:#f4f1ec; }
+.gc-progress { height:3px; flex:1; background:#ffffff18; }
+.gc-progress i { display:block; height:100%; background:#d94b3f; transition:width .3s ease; }
+.gc-game-grid { display:grid; grid-template-columns:1fr 1fr; gap:32px; padding:12px 26px 28px; }
+.gc-mystery { min-width:0; }
+.gc-car-image { height:330px; position:relative; overflow:hidden; background:#171717; border:1px solid #ffffff16; }
+.gc-car-image img { width:100%; height:100%; object-fit:cover; display:block; filter:saturate(.72); }
+.gc-image-mask { position:absolute; inset:0; display:flex; flex-direction:column; justify-content:center; align-items:center; background:linear-gradient(135deg,#080909dd,#101010aa); backdrop-filter:blur(5px); }
+.gc-image-mask span { color:#d6b578; font-size:110px; line-height:1; font-weight:900; text-shadow:0 0 35px #d6b57866; }
+.gc-image-mask small { color:#c9a66b; letter-spacing:3px; font-size:9px; }
+.gc-reveal-tag { position:absolute; left:16px; top:16px; background:#d94b3f; padding:8px 11px; font-size:9px; font-weight:900; letter-spacing:1.5px; }
+.gc-car-caption { display:flex; flex-direction:column; gap:6px; padding:16px 2px; }
+.gc-car-caption span { color:#c9a66b; font-size:9px; letter-spacing:2px; }
+.gc-car-caption b { font-size:20px; }
+.gc-car-caption small { color:#888; font-size:9px; letter-spacing:1.4px; }
+.gc-question { padding:4px 0; }
+.gc-question-top { display:flex; justify-content:space-between; align-items:center; }
+.gc-difficulty { border:1px solid #c9a66b66; color:#d6b578; padding:6px 9px; font-size:8px; letter-spacing:1.4px; }
+.gc-question h3 { font-size:clamp(25px,3vw,37px); line-height:1.05; margin:20px 0 22px; letter-spacing:-.8px; }
+.gc-clue { display:flex; gap:12px; align-items:flex-start; border-left:2px solid #d94b3f; background:#ffffff08; padding:15px 16px; margin-bottom:18px; min-height:72px; }
+.gc-clue span { color:#d6b578; font-size:18px; }
+.gc-clue p { margin:0; color:#d2cec7; font-size:13px; line-height:1.6; }
+.gc-options { display:grid; gap:8px; }
+.gc-option { display:flex; align-items:center; gap:12px; width:100%; text-align:left; padding:12px 13px; color:#e8e4dd; background:#ffffff08; border:1px solid #ffffff18; cursor:pointer; font-size:12px; transition:.2s ease; }
+.gc-option:hover { border-color:#d6b578; background:#c9a66b12; transform:translateX(3px); }
+.gc-option span { display:grid; place-items:center; width:25px; height:25px; border:1px solid #ffffff30; color:#d6b578; font-size:10px; }
+.gc-option b { margin-left:auto; color:#c9a66b; }
+.gc-hint { margin-top:14px; padding:9px 0; border:0; background:transparent; color:#c9a66b; cursor:pointer; font-size:9px; font-weight:800; letter-spacing:1.3px; }
+.gc-hint span { color:#8f8980; margin-left:7px; }
+.gc-hint:disabled { opacity:.35; cursor:not-allowed; }
+.gc-feedback { padding:18px; margin-top:18px; border:1px solid #ffffff20; background:#ffffff08; }
+.gc-feedback.correct { border-color:#6eaa7b88; }
+.gc-feedback.incorrect { border-color:#d94b3f88; }
+.gc-feedback strong { color:#d6b578; font-size:11px; letter-spacing:1.5px; }
+.gc-feedback p { margin:8px 0; font-size:19px; font-weight:800; }
+.gc-feedback small { display:block; color:#aaa39a; line-height:1.6; margin:10px 0 16px; }
+.gc-primary { border:0; background:#d94b3f; color:#fff; padding:14px 18px; font-size:10px; font-weight:900; letter-spacing:1.2px; cursor:pointer; transition:.2s ease; }
+.gc-primary:hover { background:#f05a4d; transform:translateY(-2px); }
+.gc-panel-bottom { border-top:1px solid #ffffff18; color:#77716a; font-size:8px; letter-spacing:1.5px; }
+.gc-finish { text-align:center; padding:75px 24px 85px; }
+.gc-finish-icon { font-size:45px; }
+.gc-finish h3 { font-size:clamp(24px,4vw,40px); margin:10px 0; }
+.gc-finish p { color:#b5afa5; }
+.gc-finish p strong { color:#d6b578; }
+.gc-finish-record { margin-bottom:24px; }
+.gc-footnote { color:#77716a; font-size:10px; text-align:right; margin:14px 0 0; }
+@media (max-width:760px) {
+  .gc-section { padding:75px 17px; }
+  .gc-heading { display:block; }
+  .gc-heading-copy { margin-top:18px; }
+  .gc-game-grid { grid-template-columns:1fr; gap:18px; padding:12px 16px 22px; }
+  .gc-car-image { height:230px; }
+  .gc-panel-top,.gc-panel-bottom { padding:16px; }
+  .gc-status { padding:15px 16px; gap:10px; font-size:8px; }
+  .gc-panel-bottom { gap:12px; font-size:7px; }
+  .gc-footnote { text-align:left; line-height:1.5; }
+}

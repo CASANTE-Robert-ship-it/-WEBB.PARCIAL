@@ -1,6 +1,7 @@
- "use client";
+"use client";
 
 import { useMemo, useState } from "react";
+import GarageChallenge from "@/components/GarageChallenge";
 
 type Car = {
   id: number; brand: string; model: string; year: number; category: string;
@@ -42,7 +43,7 @@ export default function Home() {
     <main>
       <header className="header">
         <a className="logo" href="#inicio"><span className="logo-symbol">LG</span><span>LEGENDS <i>GARAGE</i><small>COLECCIÓN · CULTURA · MOTOR</small></span></a>
-        <nav><a href="#universo">Universo</a><a href="#coleccion">Colección</a><a href="#garaje">Garaje</a><a href="#eventos">Eventos</a></nav>
+        <nav><a href="#universo">Universo</a><a href="#coleccion">Colección</a><a href="#garage-challenge">Desafío</a><a href="#garaje">Garaje</a><a href="#eventos">Eventos</a></nav>
         <button className="garage-trigger" onClick={() => setGarageOpen(true)}>◈ MI GARAJE <b>{garage.length}</b></button>
       </header>
 
@@ -76,6 +77,8 @@ export default function Home() {
         </div>
         {!visibleCars.length && <p className="no-results">No encontramos vehículos. Prueba otra búsqueda.</p>}
       </section>
+
+      <GarageChallenge />
 
       <section className="rarities"><div className="wrap rarity-layout"><div><p className="kicker">03 / EL VALOR DE UNA LEYENDA</p><h2>NO TODAS LAS<br /><em>HISTORIAS</em> SON IGUALES.</h2><p className="muted">Descubre vehículos de distintas categorías. Cuanto más extraordinaria es la historia, más difícil es encontrar esa pieza para tu garaje.</p></div><div className="rarity-list"><div><i className="dot common-dot" /><b>01</b><strong>COMÚN</strong><small>El comienzo de toda colección.</small></div><div><i className="dot rare-dot" /><b>02</b><strong>RARO</strong><small>Modelos difíciles de encontrar.</small></div><div><i className="dot epic-dot" /><b>03</b><strong>ÉPICO</strong><small>Ingeniería que dejó huella.</small></div><div><i className="dot legendary-dot" /><b>04</b><strong>LEGENDARIO</strong><small>Piezas que definen una era.</small></div></div></div></section>
 
