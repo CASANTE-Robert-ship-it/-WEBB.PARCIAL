@@ -1,227 +1,93 @@
-"use client";
+ "use client";
 
-import Image from "next/image";
-import TechFacts from "@/components/TechFacts";
-import TechContent from "@/components/TechContent";
-import { StoreProvider } from "@/components/StoreContext";
-import { StoreHeaderActions, StoreCartDrawer } from "@/components/StoreUI";
-import "./StoreTheme.css";
-import { useEffect, useState } from "react";
+import { useMemo, useState } from "react";
 
-const skills = [
-  { name: "HTML5", level: "Estructura web", icon: "⌘" },
-  { name: "CSS3", level: "Diseño y estilos", icon: "◈" },
-  { name: "JavaScript", level: "Interactividad", icon: "JS" },
-  { name: "React", level: "Componentes", icon: "⚛" },
-  { name: "Next.js", level: "Desarrollo web", icon: "▲" },
-  { name: "TypeScript", level: "Tipado", icon: "TS" },
-  { name: "Git", level: "Versionamiento", icon: "⑂" },
-  { name: "Responsive", level: "Adaptabilidad", icon: "▣" },
+type Car = {
+  id: number; brand: string; model: string; year: number; category: string;
+  rarity: string; power: string; speed: string; image: string; story: string;
+};
+
+const cars: Car[] = [
+  { id: 1, brand: "Porsche", model: "911 Carrera RS", year: 1973, category: "Clásicos", rarity: "Legendario", power: "210 HP", speed: "240 km/h", image: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=85", story: "Una leyenda ligera creada para dominar carreteras y circuitos. Su silueta es una de las más reconocibles de la historia." },
+  { id: 2, brand: "Nissan", model: "GT-R R34", year: 1999, category: "JDM", rarity: "Épico", power: "280 HP", speed: "250 km/h", image: "https://images.unsplash.com/photo-1614200187524-dc4b892acf16?auto=format&fit=crop&w=1200&q=85", story: "Icono de la cultura japonesa. Tecnología, equilibrio y una enorme comunidad de entusiastas." },
+  { id: 3, brand: "Lamborghini", model: "Aventador SVJ", year: 2019, category: "Superdeportivos", rarity: "Legendario", power: "770 HP", speed: "350 km/h", image: "https://images.unsplash.com/photo-1544636331-e26879cd4d9b?auto=format&fit=crop&w=1200&q=85", story: "Diseño radical y carácter atmosférico. Una pieza de colección nacida para llamar la atención." },
+  { id: 4, brand: "Ford", model: "Mustang Fastback", year: 1967, category: "Muscle", rarity: "Raro", power: "320 HP", speed: "210 km/h", image: "https://images.unsplash.com/photo-1584345604476-8ec5d2e4e4a1?auto=format&fit=crop&w=1200&q=85", story: "El espíritu del muscle car americano: líneas musculosas, motor potente y presencia inconfundible." },
+  { id: 5, brand: "Toyota", model: "Supra MK4", year: 1998, category: "JDM", rarity: "Épico", power: "320 HP", speed: "250 km/h", image: "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=1200&q=85", story: "Un clásico moderno con enorme potencial de preparación y un lugar especial en la cultura tuner." },
+  { id: 6, brand: "Ferrari", model: "F40", year: 1989, category: "Superdeportivos", rarity: "Legendario", power: "478 HP", speed: "324 km/h", image: "https://images.unsplash.com/photo-1592198084033-aade902d1b6d?auto=format&fit=crop&w=1200&q=85", story: "Una máquina pura, analógica y visceral. El homenaje definitivo a una era dorada del automovilismo." },
+  { id: 7, brand: "BMW", model: "M3 E30", year: 1988, category: "Clásicos", rarity: "Raro", power: "200 HP", speed: "235 km/h", image: "https://images.unsplash.com/photo-1555215695-3004980adade?auto=format&fit=crop&w=1200&q=85", story: "ADN de competición en formato compacto. Un referente de ingeniería y conducción precisa." },
+  { id: 8, brand: "Dodge", model: "Challenger Hellcat", year: 2021, category: "Muscle", rarity: "Épico", power: "717 HP", speed: "320 km/h", image: "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=1200&q=85", story: "Potencia descomunal y presencia intimidante. El músculo americano llevado al extremo." },
 ];
 
-const projects = [
-  { number: "01", title: "Tienda tecnológica", category: "DESARROLLO WEB", description: "Catálogo tecnológico con categorías, carrito de compras y experiencia adaptable.", tags: ["Next.js", "React", "TypeScript"], icon: "◈" },
-  { number: "02", title: "Panel de estadísticas", category: "ANÁLISIS DE DATOS", description: "Panel administrativo con indicadores, estadísticas, gráficos y gestión de información.", tags: ["React", "Gráficos", "Panel"], icon: "▥" },
-  { number: "03", title: "Laboratorio web", category: "PROYECTO EDUCATIVO", description: "Espacio de aprendizaje con ejemplos prácticos, formularios y ejercicios interactivos.", tags: ["HTML", "CSS", "JavaScript"], icon: "⌘" },
-];
+const categories = ["Todos", "Clásicos", "JDM", "Superdeportivos", "Muscle"];
 
 export default function Home() {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [activeTab, setActiveTab] = useState("HTML");
-  const [sent, setSent] = useState(false);
-  const [theme, setTheme] = useState<"dark" | "light">("dark");
+  const [category, setCategory] = useState("Todos");
+  const [query, setQuery] = useState("");
+  const [selected, setSelected] = useState<Car | null>(null);
+  const [favorites, setFavorites] = useState<number[]>([]);
+  const [garage, setGarage] = useState<number[]>([]);
+  const [garageOpen, setGarageOpen] = useState(false);
 
-  useEffect(() => {
-    const saved = window.localStorage.getItem("webb-theme");
-    if (saved === "light" || saved === "dark") setTheme(saved);
-  }, []);
+  const visibleCars = useMemo(() => cars.filter((car) => {
+    const categoryMatch = category === "Todos" || car.category === category;
+    const searchMatch = `${car.brand} ${car.model} ${car.year} ${car.category}`.toLowerCase().includes(query.toLowerCase().trim());
+    return categoryMatch && searchMatch;
+  }), [category, query]);
 
-  function toggleTheme() {
-    setTheme((current) => {
-      const next = current === "dark" ? "light" : "dark";
-      window.localStorage.setItem("webb-theme", next);
-      return next;
-    });
-  }
-
-  const codeExamples: Record<string, string> = {
-    HTML: '<section class="experience">\n  <h1>Build something great.</h1>\n  <p>Ideas become digital experiences.</p>\n  <button>Explore projects</button>\n</section>',
-    CSS: '.experience {\n  display: flex;\n  min-height: 100vh;\n  align-items: center;\n  background: #080b0d;\n  color: #00d889;\n}',
-    JS: 'const createExperience = () => {\n  const project = {\n    name: "WEBB.PARCIAL",\n    interactive: true\n  };\n  return project;\n};',
-  };
-
-  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    setSent(true);
-  }
+  const scrollTo = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+  const toggleFavorite = (id: number) => setFavorites((old) => old.includes(id) ? old.filter((x) => x !== id) : [...old, id]);
+  const addToGarage = (id: number) => { setGarage((old) => old.includes(id) ? old : [...old, id]); setSelected(null); };
 
   return (
-    <StoreProvider>
-    <main className={`webb-site theme-${theme}`}>
-      <header className="navbar">
-        <a href="#home" className="brand">
-          <span className="brand-logo">
-            <Image src="/images/logo-escarabajo-icon.png" alt="Escarabajo Tech Zone" width={38} height={38} priority />
-          </span>
-          <span>WEBB<span className="brand-dot">.</span>PARCIAL</span>
-        </a>
-        <button className="mobile-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label="Abrir menú">
-          {menuOpen ? "✕" : "☰"}
-        </button>
-        <nav className={menuOpen ? "nav-links open" : "nav-links"}>
-          {["Inicio", "Nosotros", "Habilidades", "Proyectos", "Gaming", "Tienda", "Contacto"].map((item) => {
-            const destinations: Record<string, string> = { Inicio: "home", Nosotros: "about", Habilidades: "skills", Proyectos: "projects", Gaming: "gaming-zone", Tienda: "tienda", Contacto: "contact" };
-            return <a key={item} href={`#${destinations[item]}`} onClick={() => setMenuOpen(false)}>{item}</a>;
-          })}
-        </nav>
-        <div className="navbar-actions">
-          <button type="button" className="theme-toggle" onClick={toggleTheme} aria-label="Cambiar tema"><span>{theme === "dark" ? "☀" : "☾"}</span><small>{theme === "dark" ? "MODO CLARO" : "MODO OSCURO"}</small></button>
-          <StoreHeaderActions />
-          <div className="online-status"><span /> EN LÍNEA</div>
-        </div>
+    <main>
+      <header className="header">
+        <a className="logo" href="#inicio"><span className="logo-symbol">LG</span><span>LEGENDS <i>GARAGE</i><small>COLECCIÓN · CULTURA · MOTOR</small></span></a>
+        <nav><a href="#universo">Universo</a><a href="#coleccion">Colección</a><a href="#garaje">Garaje</a><a href="#eventos">Eventos</a></nav>
+        <button className="garage-trigger" onClick={() => setGarageOpen(true)}>◈ MI GARAJE <b>{garage.length}</b></button>
       </header>
 
-      <section className="hero section-container" id="home">
-        <div className="hero-copy">
-          <div className="eyebrow"><span className="eyebrow-line" /> DESARROLLO WEB / PORTAFOLIO</div>
-          <h1>CREO<br /><span>EXPERIENCIAS</span><br />DIGITALES<span className="code-mark">{" </>"}</span></h1>
-          <p className="hero-tagline">CÓDIGO LIMPIO. DISEÑO MODERNO.<br /><span>RESULTADOS REALES.</span></p>
-          <p className="hero-description">Explorando el desarrollo web mediante tecnología, creatividad e innovación. Un proyecto integrador que reúne lo aprendido en Programación Web I.</p>
-          <div className="hero-actions">
-            <a className="button-primary" href="#projects">EXPLORAR PROYECTOS <span>↗</span></a>
-            <a className="button-secondary" href="#about">CONOCER MÁS</a>
-          </div>
-          <div className="hero-stats">
-            <div><strong>08<span>+</span></strong><small>TECH SKILLS</small></div>
-            <div><strong>03</strong><small>PROJECTS</small></div>
-            <div><strong>100<span>%</span></strong><small>CREATIVITY</small></div>
-          </div>
+      <section className="hero" id="inicio">
+        <div className="hero-bg" /><div className="hero-overlay" />
+        <div className="hero-inner">
+          <p className="kicker">— EL JUEGO DE LOS AUTOS LEGENDARIOS</p>
+          <h1>NO SOLO LOS<br /><em>CONDUCES.</em><br />LOS CONVIERTES<br />EN <em>LEYENDA.</em></h1>
+          <p className="hero-description">Descubre máquinas extraordinarias, restaura iconos del motor y construye una colección que cuente tu historia.</p>
+          <div className="actions"><button className="primary" onClick={() => scrollTo("coleccion")}>EXPLORAR COLECCIÓN ↗</button><button className="secondary" onClick={() => scrollTo("universo")}>DESCUBRIR EL JUEGO</button></div>
+          <div className="stats"><div><b>08</b><span>VEHÍCULOS DESTACADOS</span></div><div><b>04</b><span>CLASES DE RAREZA</span></div><div><b>∞</b><span>HISTORIAS POR CREAR</span></div></div>
         </div>
-        <div className="hero-visual">
-          <div className="orbit orbit-one" />
-          <div className="orbit orbit-two" />
-          <div className="floating-code code-window">
-            <div className="window-top"><span /><span /><span /><small>portfolio.tsx</small></div>
-            <pre><span className="syntax-purple">const</span> developer = {"{"}{"\n"}  name: <span className="syntax-green">"WEBB.PARCIAL"</span>,{"\n"}  passion: <span className="syntax-green">"Development"</span>,{"\n"}  creativity: <span className="syntax-orange">true</span>,{"\n"}  future: <span className="syntax-green">"Building..."</span>{"\n"}{"}"};</pre>
-          </div>
-          <div className="mascot-stage">
-            <div className="mascot-glow" />
-            <Image className="mascot-image" src="/images/logo-escarabajo-icon.png" alt="Mascota escarabajo tecnológico" width={270} height={270} priority />
-            <div className="mascot-caption"><span /> IDENTIDAD DE MARCA / ACTIVA</div>
-          </div>
-          <div className="floating-code info-window">
-            <div className="window-top"><span /><span /><span /><small>about.me</small></div>
-            <p className="info-title">Desarrollo con pasión</p>
-            <p>Creando experiencias digitales modernas y adaptables.</p>
-            <div className="info-metric"><strong>∞</strong><small>IDEAS POR CREAR</small></div>
-          </div>
-          <div className="visual-label label-top">{"<"} CODE / CREATE {"/>"}</div>
-          <div className="visual-label label-bottom">DISEÑANDO EL FUTURO <span>✳</span></div>
-        </div>
+        <div className="hero-foot"><span>01 / 08</span><span>ICONOS QUE MARCARON UNA ERA</span><span>LEGENDS GARAGE ®</span></div>
       </section>
 
-      <section className="benefits section-container">
-        <div className="benefit"><span>ϟ</span><div><strong>RÁPIDO Y ESCALABLE</strong><small>Experiencias web optimizadas y adaptables.</small></div></div>
-        <div className="benefit"><span>◇</span><div><strong>LIMPIO Y MODERNO</strong><small>Diseño limpio y código organizado.</small></div></div>
-        <div className="benefit"><span>▱</span><div><strong>TECNOLOGÍA ACTUAL</strong><small>Tecnologías actuales para construir el futuro.</small></div></div>
-        <div className="benefit"><span>◎</span><div><strong>ENFOCADO EN EL USUARIO</strong><small>Experiencias pensadas para las personas.</small></div></div>
+      <section className="intro wrap" id="universo">
+        <div><p className="kicker">01 / EL UNIVERSO</p><h2>EL MOTOR TIENE<br /><em>MEMORIA.</em></h2></div>
+        <div className="intro-copy"><p>Hay autos que son mucho más que metal, potencia y velocidad. Son piezas de historia, símbolos de una generación y sueños que sobreviven al paso del tiempo.</p><p>En Legends Garage cada vehículo tiene una identidad. Encuentra ejemplares únicos, conoce su legado y escribe el siguiente capítulo de tu colección.</p><button className="link-button" onClick={() => scrollTo("coleccion")}>CONOCE LAS LEYENDAS ↗</button></div>
       </section>
 
-      <section className="section-container content-section" id="about">
-        <div className="section-heading">
-          <div><span className="eyebrow">01 / SOBRE EL PROYECTO</span><h2>CREAR CON <span>PURPOSE.</span></h2></div>
-          <p>La tecnología es una herramienta para transformar ideas en experiencias digitales.</p>
+      <section className="collection wrap" id="coleccion">
+        <div className="section-top"><div><p className="kicker">02 / GARAJE DE LEYENDAS</p><h2>ELIGE TU <em>PRÓXIMA LEYENDA.</em></h2></div><p>Cada auto tiene una historia.<br />¿Cuál vas a escribir tú?</p></div>
+        <div className="tools"><div className="filters">{categories.map((item) => <button key={item} className={category === item ? "filter selected" : "filter"} onClick={() => setCategory(item)}>{item}</button>)}</div><label className="search">⌕ <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Buscar marca, modelo o año..." /></label></div>
+        <div className="results"><span>{visibleCars.length} VEHÍCULOS ENCONTRADOS</span><span>SELECCIÓN CURADA / 2026</span></div>
+        <div className="car-grid">
+          {visibleCars.map((car, index) => <article className="car-card" key={car.id} style={{ animationDelay: `${index * 60}ms` }}>
+            <button className="heart" onClick={() => toggleFavorite(car.id)} aria-label="Guardar favorito">{favorites.includes(car.id) ? "♥" : "♡"}</button>
+            <button className="car-photo" onClick={() => setSelected(car)}><img src={car.image} alt={`${car.brand} ${car.model}`} loading="lazy" /><span>VER DETALLES ↗</span></button>
+            <div className="car-details"><div className="meta"><span>{car.brand.toUpperCase()} / {car.year}</span><b className={`rarity ${car.rarity.toLowerCase()}`}>{car.rarity}</b></div><h3>{car.model}</h3><div className="specs"><span>{car.power}</span><span>{car.speed}</span><span>{car.category}</span></div><button className="link-button" onClick={() => setSelected(car)}>EXPLORAR VEHÍCULO ↗</button></div>
+          </article>)}
         </div>
-        <div className="about-grid">
-          <article className="about-card">
-            <span className="card-index">¿QUIÉNES SOMOS?</span>
-            <h3>Creatividad +<br /><span>Technology.</span></h3>
-            <p>Este proyecto integrador representa el aprendizaje, la práctica y la exploración de tecnologías para el desarrollo de sitios web modernos.</p>
-            <a href="#contact">CONECTEMOS ↗</a>
-          </article>
-          <article className="about-card about-terminal">
-            <div className="window-top"><span /><span /><span /><small>developer.config</small></div>
-            <pre><span className="syntax-purple">const</span> profile = {"{"}{"\n"}  focus: <span className="syntax-green">"Web Development"</span>,{"\n"}  mindset: <span className="syntax-green">"Creative"</span>,{"\n"}  learning: <span className="syntax-orange">true</span>,{"\n"}  status: <span className="syntax-green">"Always building"</span>{"\n"}{"}"};</pre>
-          </article>
-          <article className="about-card about-numbers">
-            <span className="card-index">NUESTRO ENFOQUE</span>
-            <div><strong>01</strong><span>Learn by doing</span></div>
-            <div><strong>02</strong><span>Build with purpose</span></div>
-            <div><strong>03</strong><span>Improve continuously</span></div>
-          </article>
-        </div>
+        {!visibleCars.length && <p className="no-results">No encontramos vehículos. Prueba otra búsqueda.</p>}
       </section>
 
-      <section className="section-container content-section" id="skills">
-        <div className="section-heading">
-          <div><span className="eyebrow">02 / TECNOLOGÍAS</span><h2>HERRAMIENTAS Y <span>SKILLS.</span></h2></div>
-          <p>Herramientas y conceptos que forman parte de nuestro entorno de desarrollo.</p>
-        </div>
-        <div className="skills-grid">
-          {skills.map((skill, index) => (
-            <article className="skill-card" key={skill.name}>
-              <span className="skill-icon">{skill.icon}</span>
-              <div><strong>{skill.name}</strong><small>{skill.level}</small></div>
-              <span className="skill-number">0{index + 1}</span>
-            </article>
-          ))}
-        </div>
-      </section>
+      <section className="rarities"><div className="wrap rarity-layout"><div><p className="kicker">03 / EL VALOR DE UNA LEYENDA</p><h2>NO TODAS LAS<br /><em>HISTORIAS</em> SON IGUALES.</h2><p className="muted">Descubre vehículos de distintas categorías. Cuanto más extraordinaria es la historia, más difícil es encontrar esa pieza para tu garaje.</p></div><div className="rarity-list"><div><i className="dot common-dot" /><b>01</b><strong>COMÚN</strong><small>El comienzo de toda colección.</small></div><div><i className="dot rare-dot" /><b>02</b><strong>RARO</strong><small>Modelos difíciles de encontrar.</small></div><div><i className="dot epic-dot" /><b>03</b><strong>ÉPICO</strong><small>Ingeniería que dejó huella.</small></div><div><i className="dot legendary-dot" /><b>04</b><strong>LEGENDARIO</strong><small>Piezas que definen una era.</small></div></div></div></section>
 
-      <section className="section-container content-section lab-section">
-        <div className="section-heading">
-          <div><span className="eyebrow">03 / LABORATORIO DE CÓDIGO</span><h2>EXPERIMENTA. <span>CREATE.</span></h2></div>
-          <p>Explora fragmentos de código y descubre cómo se construyen las experiencias web.</p>
-        </div>
-        <div className="playground">
-          <div className="playground-top"><div><span /><span /><span /></div><small>interactive-code-lab</small><span className="playground-live">● LIVE PREVIEW</span></div>
-          <div className="playground-tabs">
-            {["HTML", "CSS", "JS"].map((tab) => <button className={activeTab === tab ? "active" : ""} onClick={() => setActiveTab(tab)} key={tab}>{tab}</button>)}
-          </div>
-          <div className="playground-code"><div className="line-numbers">1<br />2<br />3<br />4<br />5<br />6<br />7</div><pre>{codeExamples[activeTab]}</pre></div>
-          <div className="playground-footer"><span>● Code example</span><span>WEBB.PARCIAL / LAB</span></div>
-        </div>
-      </section>
+      <section className="garage-section wrap" id="garaje"><div className="garage-image"><img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1500&q=85" alt="Taller de restauración" loading="lazy" /></div><div><p className="kicker">04 / TU ESPACIO PERSONAL</p><h2>UNA LEYENDA<br />NUNCA <em>TERMINA.</em></h2><p className="muted">Tu garaje es mucho más que un lugar para guardar autos. Es tu taller, tu galería y el reflejo de tu pasión por el mundo del motor.</p><ul><li>Construye una colección con identidad.</li><li>Restaura clásicos y descubre sus detalles.</li><li>Personaliza cada máquina a tu estilo.</li></ul><button className="primary" onClick={() => setGarageOpen(true)}>ENTRAR A MI GARAJE ↗</button></div></section>
 
-      <section className="section-container content-section" id="projects">
-        <div className="section-heading">
-          <div><span className="eyebrow">04 / PROYECTOS DESTACADOS</span><h2>PROYECTOS QUE <span>SPEAK.</span></h2></div>
-          <p>Soluciones y demostraciones que convierten conceptos en experiencias.</p>
-        </div>
-        <div className="projects-grid">
-          {projects.map((project) => (
-            <article className="project-card" key={project.number}>
-              <div className="project-preview"><div className="window-top"><span /><span /><span /><small>{project.category.toLowerCase()}</small></div><div className="preview-icon">{project.icon}</div><div className="preview-lines"><i /><i /><i /></div><span className="preview-number">{project.number}</span></div>
-              <div className="project-content"><span className="eyebrow">{project.category}</span><h3>{project.title}</h3><p>{project.description}</p><div className="tag-list">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div></div>
-            </article>
-          ))}
-        </div>
-      </section>
+      <section className="events" id="eventos"><div className="event-bg" /><div className="event-content"><p className="kicker">05 / PRÓXIMAMENTE</p><h2>EL ASFALTO<br />TE ESTÁ <em>LLAMANDO.</em></h2><p>Exhibiciones, desafíos de conducción y encuentros para coleccionistas. Tu próxima historia comienza en la línea de salida.</p><button className="primary" onClick={() => setGarageOpen(true)}>PREPARAR MI COLECCIÓN ↗</button></div></section>
 
-      <TechFacts />
-      <TechContent />
-      <StoreCartDrawer />
+      <footer className="footer"><a className="logo" href="#inicio"><span className="logo-symbol">LG</span><span>LEGENDS <i>GARAGE</i><small>COLECCIÓN · CULTURA · MOTOR</small></span></a><span>UN HOMENAJE A LAS MÁQUINAS QUE HICIERON HISTORIA.</span><span>© 2026 LEGENDS GARAGE · PROYECTO CONCEPTUAL</span></footer>
 
-      <section className="section-container contact-section" id="contact">
-        <div className="contact-copy"><span className="eyebrow">08 / GET IN TOUCH</span><h2>CONSTRUYAMOS<br /><span>JUNTOS.</span></h2><p>¿Tienes una idea, una consulta o una propuesta? Escríbenos mediante este formulario de demostración.</p><div className="contact-status"><span /> DISPONIBLES PARA NUEVAS IDEAS</div></div>
-        <form className="contact-form" onSubmit={handleSubmit}>
-          <h3>Envíanos un mensaje <span>↗</span></h3>
-          <label>TU NOMBRE<input required minLength={2} placeholder="Escribe tu nombre" /></label>
-          <label>CORREO ELECTRÓNICO<input required type="email" placeholder="correo@ejemplo.com" /></label>
-          <label>ASUNTO<select required defaultValue=""><option value="" disabled>Selecciona un tema</option><option>Consulta académica</option><option>Proyecto web</option><option>Colaboración</option><option>Otro</option></select></label>
-          <label>MENSAJE<textarea required minLength={10} rows={4} placeholder="Cuéntanos tu idea..." /></label>
-          <button className="button-primary" type="submit">ENVIAR MENSAJE ↗</button>
-          {sent && <p className="form-success">¡Formulario validado! Esta demostración todavía no envía correos.</p>}
-        </form>
-      </section>
+      {selected && <div className="backdrop" onClick={() => setSelected(null)}><article className="modal" onClick={(e) => e.stopPropagation()}><button className="close" onClick={() => setSelected(null)}>✕</button><img src={selected.image} alt={`${selected.brand} ${selected.model}`} /><div className="modal-body"><p className="kicker">{selected.brand} / {selected.year} / {selected.rarity}</p><h2>{selected.model}</h2><p>{selected.story}</p><div className="modal-specs"><span><b>{selected.power}</b><small>POTENCIA</small></span><span><b>{selected.speed}</b><small>VELOCIDAD</small></span></div><button className="primary wide" onClick={() => addToGarage(selected.id)}>{garage.includes(selected.id) ? "YA ESTÁ EN TU GARAJE" : "AÑADIR A MI GARAJE ↗"}</button></div></article></div>}
 
-      <footer className="footer section-container">
-        <a href="#home" className="brand"><span className="brand-logo"><Image src="/images/logo-escarabajo-icon.png" alt="" width={30} height={30} /></span>WEBB<span className="brand-dot">.</span>PARCIAL</a>
-        <p>DISEÑADO CON PROPÓSITO. CREADO CON CÓDIGO.</p>
-        <a href="#home">VOLVER ARRIBA ↑</a>
-        <small>© 2026 WEBB.PARCIAL · PROGRAMACIÓN WEB I</small>
-      </footer>
+      {garageOpen && <div className="drawer-backdrop" onClick={() => setGarageOpen(false)}><aside className="drawer" onClick={(e) => e.stopPropagation()}><button className="close" onClick={() => setGarageOpen(false)}>✕</button><p className="kicker">TU COLECCIÓN PERSONAL</p><h2>MI <em>GARAJE</em></h2><p className="muted">{garage.length} vehículos guardados</p>{garage.length ? garage.map((id) => { const car = cars.find((item) => item.id === id)!; return <div className="garage-item" key={id}><img src={car.image} alt={car.model} /><div><b>{car.model}</b><small>{car.brand} · {car.year}</small></div><button onClick={() => setGarage((old) => old.filter((x) => x !== id))}>QUITAR</button></div>; }) : <div className="empty"><span>◈</span><h3>Tu historia comienza aquí.</h3><p>Explora la colección y añade tus primeros vehículos al garaje.</p><button className="primary" onClick={() => { setGarageOpen(false); scrollTo("coleccion"); }}>EXPLORAR AUTOS ↗</button></div>}</aside></div>}
     </main>
-    </StoreProvider>
   );
 }
