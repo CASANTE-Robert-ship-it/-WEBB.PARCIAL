@@ -1,0 +1,16 @@
+ .webb-site{--background:#07090b;--surface:#0d1213;--surface-light:#121b19;--green:#00d889;--mint:#78f5b5;--purple:#a16bd0;--white:#f4f7f6;--muted:#929e9a;--border:rgba(120,245,181,.13);min-height:100vh;background:var(--background);color:var(--white);transition:background .3s,color .3s}
+.webb-site.theme-light{--background:#f3f7f5;--surface:#fff;--surface-light:#eaf2ee;--green:#008e61;--mint:#087d58;--purple:#8050ad;--white:#14221c;--muted:#5e7067;--border:rgba(0,100,65,.18)}
+.webb-site.theme-light .about-card,.webb-site.theme-light .playground,.webb-site.theme-light .project-card,.webb-site.theme-light .skill-card,.webb-site.theme-light .tech-article-card,.webb-site.theme-light .store-product-card,.webb-site.theme-light .contact-form{background:var(--surface)}
+.webb-site.theme-light .about-terminal,.webb-site.theme-light .playground,.webb-site.theme-light .playground-top{background:#eaf2ee}
+.webb-site.theme-light .floating-code{background:rgba(255,255,255,.94)}
+.webb-site.theme-light .floating-code pre,.webb-site.theme-light .about-terminal pre{color:#243b30}
+.webb-site.theme-light .contact-form input,.webb-site.theme-light .contact-form select,.webb-site.theme-light .contact-form textarea{background:#f7faf8;color:#14221c}
+.webb-site.theme-light .nav-links{background:var(--surface)}
+.webb-site.theme-light .tech-facts-card{background:linear-gradient(135deg,#fff,#edf5f0)}
+.webb-site.theme-light .tech-facts-copy h3,.webb-site.theme-light .tech-content-modal h2{color:#14221c}
+.webb-site.theme-light .tech-content-modal,.webb-site.theme-light .store-drawer{background:#f7faf8;color:#14221c}
+.webb-site.theme-light .store-drawer-head>button,.webb-site.theme-light .store-quantity button{color:#14221c}
+.webb-site.theme-light .tech-content-search{background:#fff}
+.webb-site.theme-light .tech-content-search input{color:#14221c}
+.webb-site.theme-light .tech-content-filters button,.webb-site.theme-light .tech-content-favorite-filter{background:#fff}
+.webb-site.theme-light .store-cart-line-info strong,.webb-site.theme-light .store-drawer-head h2{color:#14221c}
